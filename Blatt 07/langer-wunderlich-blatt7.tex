@@ -1,0 +1,80 @@
+\documentclass[12pt]{scrartcl}
+
+%Matthis Vorlage
+\usepackage{../mathe_definition}
+%wird in Matthis Volage auch gemacht aber das rafft mein texstudio nicht und highlighted Dinge falsch
+\usepackage{amsmath}
+
+\usepackage[shortlabels]{enumitem}
+
+%Ausgelagerter Code fürs schöne seitenlayout
+\date{\today}
+\newcommand{\Blattnummer}{%
+	7%
+}
+
+\input{../seitendesign.tex}
+
+%Abkürzungen
+\input{../abkürzungen.tex}
+
+\begin{document}
+
+\subsection*{Exercise 22}
+
+Let $(\Om,\A,P)$ be a probability space, $(\F_n)_{n\ge 0}$ be a filtration, and $\F_{\infty}:=\sigma(\F_n:n\ge 0)$. Show that, for every bounded $\K\subset\scriptL_1(P)$, we have
+$$\sup_{X\in\K}\|\E(X|\F_{\infty})-\E X\|_1
+=\lim_{n\to\infty}\sup_{X\in\K}||\E(X|\F_n)-\E X||_1\,.$$
+
+
+\subsubsection*{Proof}
+\einruecken
+
+trivial
+
+\ausruecken
+
+\subsection*{Exercise 23}
+
+Let $(\Om,\A,P)$ be a probability space, $\F=(\F_n)_{n\ge 0}$ be a filtration, and $X=(X_n)_{n\ge 0}$ be an $\F$-sub-martingale. Moreover, let $\sigma$ and $\tau$ be bounded $\F$-stopping times with $\sigma\le\tau$. Show that $X_{\tau}\in\scriptL_1(P)$ and
+$$\E(X|\F_{\sigma})\ge X_{\sigma}\,.$$
+
+\subsubsection*{Proof}
+\einruecken
+
+trivial
+
+\ausruecken
+
+\subsection*{Exercise 24}
+
+\subsubsection*{Theorem 2.7.8}
+
+Let $(\Om,\A,P)$ be a probability space, $\F=(\F_n)_{n\ge 0}$ a filtration and $(X_n)_{n\ge 0}$ a non-negative $\F$-sub-martingale. Then the following holds:
+
+\begin{itemize}[$i)$]
+	\item For all $p\ge 1$,$\lambda>0$ and $n\ge 0$:
+	$$\lambda^p P(\{|X|^*_n\ge\lambda\})\le\E |X_n|^p\,.$$
+	
+	\item For all $p\in(1,\infty)$ and $n\ge 0$ with $1/p':=1-1/p$:
+	$$\|X_n\|_{\scriptL_p(P)}\| \le \bigl\||X|^*_n\bigr\|_{\scriptL_p(P)}\le p'\|X_n\|_{\scriptL_p(P)} \,.$$
+\end{itemize}
+\subsubsection*{Proof}
+\einruecken
+
+trivial
+
+\ausruecken
+
+\subsection*{Exercise 25}
+
+Let $(\Om,\A,P)$ be a probability space and $\F=(\F_n)_{n\ge 0}$ be a filtration. Show that $\tau:\Om\to\overline{\N}_0$ defined by $\tau(\om):=\infty$ for all $\om\in\Om$ is an $\F$-stopping time. Compare the resulting $\sigma$-algebra $\F_{\tau}$ to $\F_{\infty}$.
+
+\subsubsection*{Proof}
+\einruecken
+
+By definition, $\{\tau\le n\}=\emptyset\in\F_n$ for all $n\in\N_0$, so $\tau$ is an $\F$-stopping time. Furthermore, $\F_{\tau}=\A$, but $\F_{\infty}=\sigma(\F_n:n\ge 0)$, which depends on the filtration.
+
+\ausruecken
+	
+\end{document}
