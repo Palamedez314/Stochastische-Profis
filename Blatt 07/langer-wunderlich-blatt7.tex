@@ -34,27 +34,27 @@ Let, for time saving reasons, $a_n:=\sup_{X\in\K}||\E(X|\F_n)-\E X||_1$ and \\
 $a_\infty:=\sup_{X\in\K}\|\E(X|\F_{\infty})-\E X\|_1$. We want to find an upper Bound for $a_n$ using the tower property of $\F_n$ and the contraction property of the conditional expectation. 
 Using this we get
 
-\begin{align*}
-	||\mathbb E(X\mid\mathcal F_n)-\mathbb EX||_1\
+$$	||\mathbb E(X\mid\mathcal F_n)-\mathbb EX||_1\
 	=||\mathbb E\left(\mathbb E(X\mid\mathcal F_\infty)-\mathbb EX\mid\mathcal F_n\right)||_1\
-	\leq||\mathbb E(X\mid\mathcal F_\infty)-\mathbb EX||_1.
-\end{align*}
+	\leq||\mathbb E(X\mid\mathcal F_\infty)-\mathbb EX||_1.$$
 
-Because this holds for all $x \in K$ we can move to the supremum where the same result hold true. Hence $a_n \leq a_\infty$ and beacuse this hold for all $n \ \mathbf{N}$
-we get $$ \limsup_{n \rightarrow \infty} a_n \leq a\infty$$ also holds true. \\ 
+Because this holds for all $X \in K$ we can move to the supremum where the same result hold true. Hence $a_n \leq a_\infty$ and beacuse this hold for all $n \in \mathbb{N}$
+we get $$ \limsup_{n \rightarrow \infty} a_n \leq a_\infty$$ also holds true. \\ 
 \\
-For finding a lower we let $X \in K$ and define the a new martingale $M_n := \E(X|\F_n)$ which is after $2.6.3$ uniformly integrable. 
-Hence after $2.7.1$ we know that $M_n$ converges in $L_1$ to some $M_\infty$ with $M_\infty = \E(X|\F_\infty)$. Therefore 
+For finding a lower Bound we let $X \in K$ and define the a new martingale $M_n := \E(X|\F_n)$ which is after $2.6.3$ uniformly integrable. 
+Hence after $2.7.1$ we know that $M_n$ converges in $L_1$ to some $M_\infty$ with $M_\infty = \E(X|\F_\infty)$. 
+Therefore 
 $$\lim_{n\to\infty}||\E(X|\F_n)-\E X||_1 = ||\E(X|\F\infty)-\E X||_1$$ 
-must be ture. Since $a_n \geq ||\E(X|\F_n)-\E X||_1)$ for every $X\in\K$, we obtain
-$$\liminf_{n\to\infty}a_n \geq ||\E(X|\F_\infty)-\E X||_1.$$
+must be ture. 
+Since $a_n \geq ||\E(X|\F_n)-\E X||_1)$ for every $X\in\K$, we obtain
+$$\liminf_{n\to\infty}a_n \geq \lim_{n\to\infty}||\E(X|\F_n)-\E X||_1 = ||\E(X|\F_\infty)-\E X||_1.$$
 As this holds for every $X\in\K$, we can take the supremum on the right hand side and get
 $$\liminf_{n\to\infty}a_n\geq a_\infty.$$
 
 Combining both inequalities, we conclude that
-$a_\infty \leq \liminf_{n\to\infty}a_n \leq \limsup_{n\to\infty}a_n \leq a_\infty. $
+$$a_\infty \leq \liminf_{n\to\infty}a_n \leq \limsup_{n\to\infty}a_n \leq a_\infty. $$
 Therfore,
-$\lim_{n\to\infty}a_n = a_\infty $,
+$$\lim_{n\to\infty}a_n = a_\infty $$
 which proves the statement. 
 
 \ausruecken
