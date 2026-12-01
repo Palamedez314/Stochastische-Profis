@@ -77,17 +77,50 @@ trivial
 
 Let $(\Om,\A,P)$ be a probability space, $\F=(\F_n)_{n\ge 0}$ a filtration and $(X_n)_{n\ge 0}$ a non-negative $\F$-sub-martingale. Then the following holds:
 
-\begin{itemize}[$i)$]
+\begin{enumerate}[$i)$]
 	\item For all $p\ge 1$,$\lambda>0$ and $n\ge 0$:
 	$$\lambda^p P(\{|X|^*_n\ge\lambda\})\le\E |X_n|^p\,.$$
 	
 	\item For all $p\in(1,\infty)$ and $n\ge 0$ with $1/p':=1-1/p$:
 	$$\|X_n\|_{\scriptL_p(P)}\| \le \bigl\||X|^*_n\bigr\|_{\scriptL_p(P)}\le p'\|X_n\|_{\scriptL_p(P)} \,.$$
-\end{itemize}
+\end{enumerate}
+
 \subsubsection*{Proof}
 \einruecken
+	
+We follow the proof of \textit{Theorem 2.7.8} for martingales.
+Without loss of generality we can assume $X_n\in\scriptL_p(P)$.
+Then $Z_n:=|X_n|^p\in\scriptL_1(P)$ and $(Z_n)_{n\ge 0}$ is $\F$-adapted.
+By considering the convex and monotone $\varphi:[0,\infty)\to\R$, we get
+\begin{align*}
+	\E(Z_n|\F_{n-1}) &= \E(\varphi\circ X_n|\F_{n-1}) \\
+	&\ge \varphi(\E(X_n|\F_{n-1})) \\
+	&\ge \varphi(X_{n-1}) = |X_{n-1}|^p,
+\end{align*} 
+and thus $Z_n$ is an $\F$-sub-martingale.
+For $n\ge 0$ and $\tilde\lambda>0$, we know by \textit{Lemma 2.7.6},
+\begin{equation}
+	\tilde\lambda P(\{|Z|_n^*\ge \tilde\lambda\})
+	\le \E(Z_n\1_{\{Z_n^*\ge\tilde\lambda\}}). \tag{$\ast$}
+\end{equation}
 
-trivial
+\begin{enumerate}[$i)$]
+
+\item By choosing $\tilde\lambda:=\lambda^p$ and using $|X_n|^*=(|Z|_n^*)^{1/p}$, we get
+\begin{align*}
+	\lambda^pP(\{|Z|_n^*\ge\lambda\})
+	&= \lambda^pP(\{|Z|_n^*\ge\lambda^p\}) \\
+	&\le \E(Z_n\1_{Z_n^*\ge\lambda^p}) \\
+	&\le \E Z_n = \E|X_n|^p.
+\end{align*}
+
+\item We get the left inequality trivially.
+By considering $p=1$, $\tilde{X}:=|X|_n^*$ and $\tilde{Y}:=|X_n|$ and using $(\ast)$, we have
+$$\lambda P(\{\tilde{X}\ge \lambda\})\le \E(\tilde{Y}\cdot\1_{\tilde{X}\ge\lambda}),$$
+and now \textit{Lemma 2.7.7} yields the right inequality.
+
+\end{enumerate}
+
 
 \ausruecken
 
@@ -98,7 +131,7 @@ Let $(\Om,\A,P)$ be a probability space and $\F=(\F_n)_{n\ge 0}$ be a filtration
 \subsubsection*{Proof}
 \einruecken
 
-By definition, $\{\tau\le n\}=\emptyset\in\F_n$ for all $n\in\N_0$, so $\tau$ is an $\F$-stopping time. Furthermore, $\F_{\tau}=\A$, but $\F_{\infty}=\sigma(\F_n:n\ge 0)$, which depends on the filtration.
+By definition, $\{\tau\le n\}=\emptyset\in\F_n$ for all $n\in\N_0$, so $\tau$ is an $\F$-stopping time. Furthermore, $\F_{\tau}=\A$, but $\F_{\infty}=\sigma(\F_n:n\ge 0)$, which depends on the filtration. Considering examples of constant filtrations, we know that in general $\F_{\tau}=\F_{\infty}$ does not hold true.
 
 \ausruecken
 	
