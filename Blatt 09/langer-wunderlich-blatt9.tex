@@ -1,0 +1,86 @@
+\documentclass[12pt]{scrartcl}
+
+%Matthis Vorlage
+\usepackage{../mathe_definition}
+%wird in Matthis Volage auch gemacht aber das rafft mein texstudio nicht und highlighted Dinge falsch
+\usepackage{amsmath}
+
+\usepackage[shortlabels]{enumitem}
+
+%Ausgelagerter Code fürs schöne seitenlayout
+\date{\today}
+\newcommand{\Blattnummer}{%
+	9%
+}
+
+\input{../seitendesign.tex}
+
+%Abkürzungen
+\input{../abkürzungen.tex}
+
+\begin{document}
+
+\subsection*{Exercise 29}
+\subsubsection*{Lemma 3.1.7}
+
+Let $(\Om_1,\A_1), (\Om_2,\A_2)$ and $(\Om_3,\A_3)$ be measurable spaces and $K:\Om_1\times\A_2\otimes\A_3\to[0,1]$ a stochastic kernel.
+Then the map $K_{\Om_2}:\Om_1\times\A_2\to[0,1]$, defined by
+$$K_{\Om_2}(\om_1,A_2)\defeq K(\om_1,A_2\times\Om_3),\qquad\om_1\in\Om_1,A_2\in\A_2,$$
+is a stochastic kernel.
+
+\subsubsection*{Proof}
+\einruecken
+
+trivial
+
+\ausruecken
+
+\subsubsection*{Lemma 3.1.8}
+
+Let $(\Om_1,\A_1)$ and $(\Om_2,\A_2)$ be measurable spaces, $K:\Om_1\times\A_2\to[0,1]$ a stochastic kernel and $\mu$ a probability measure on $\Om_1$.
+Then,
+$$(\mu\otimes K)_{\Om_2}(A_2)\defeq(\mu\cdot K)(A_2)\defeq\int_{\Om_1}K(\om_1,A_2)\diff\mu(\om_1),\qquad A_2\in\A_2$$
+defines a probability measure on $\Om_2$.
+
+\subsubsection*{Proof}
+\einruecken
+
+trivial
+
+\ausruecken
+
+\subsection*{Exercise 30}
+\subsubsection*{Lemma 3.1.9}
+
+Let $(\Om_1,\A_1)$ and $(\Om_2,\A_2)$ be measurable spaces, $K:\Om_1\times\A_2\to[0,1]$ a stochastic kernel and $f:\Om_1\times\Om_2\to[0,\infty]$ measurable.
+Then the map
+$$\om_1\mapsto\int_{\Om_2}f(\om_1,\om_2)K(\om_1,\diff\om_2)$$
+is measurable.
+
+\subsubsection*{Proof}
+\einruecken
+
+trivial
+
+\ausruecken
+
+\subsection*{Exercise 31}
+Let $\Om_1$ and $\Om_2$ be finite sets, $\A_i\defeq\scriptP(\Om_i)$ and $K:\Om_1\times\A_2\to[0,1]$ be a stochastic kernel.
+\begin{enumerate}[$i)$]
+
+\item In the case of $\Om_1=\Om_2$, find a representation of $K$, such that the stationary measures are indeed eigenvectors.
+
+\item Generalize this representation to the general case and translate the results of \textit{lemma 3.1.8}.
+
+\item How can the representation be generalized further, to also express \textit{theorem 3.1.10} and equation \textit{(3.1.3)} of the lecture?
+
+\end{enumerate}
+
+\subsubsection*{Proof}
+\einruecken
+
+trivial
+
+\ausruecken
+	
+\end{document}
