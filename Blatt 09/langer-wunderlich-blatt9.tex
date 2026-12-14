@@ -33,7 +33,7 @@ is a stochastic kernel.
 
 For $A_2\in\A_2$ we have $A_2\times\Om_3\in\A_2\otimes\A_3$, so by the stochastic kernel propery of $K$,
 $$K_{\Om_2}(\cdot,A_2)=K(\cdot,\A_2\times\Om_3)$$
-is measurable. For $\om_1\in\Om_1$, we get that $\mu\eqdef K(\om_1,\cdot)$ is a probability measure.
+is measurable. For $\om_1\in\Om_1$, we get that $\mu\defeq K(\om_1,\cdot)$ is a probability measure.
 By defintion, $K(\om_1,\cdot)=K(\om_1,\cdot\times\Om_3)=\mu(\cdot\times\Om_3)$ is the pushforward measure $\mu_{\pi_2}$ of $\mu$ by
 $$\pi_2:\Om_2\times\Om_3\to\Om_2,(\om_2,\om_3)\mapsto\om_2,$$
 and because of $\mu_{\pi_2}(\Om_2)=\mu(\Om_2\times\Om_3)=1$, it is indeed a probability measure.  
@@ -75,7 +75,61 @@ is measurable.
 \subsubsection*{Proof}
 \einruecken
 
-trivial
+For $f:\Om_1\times\Om_2\to[0,\infty]$, we call this map $\varphi_f$.
+We prove the statement by measure theoretic induction.
+
+Fist, let $A_1\in\A_1$ and $A_2\in\A_2$.
+For $\om_1\in A_1$, we have
+$$\varphi_{A_1\times A_2}(\om_1)=\int_{\Om_2}\1_{A_2}(\om_2)K(\om_1,\diff\om_2)=K(\om_1,A_2)$$
+and for $\om_1\notin A_1$ we get $\varphi_{A_1\times A_2}(\om_1)=0$.
+Therefore, $\varphi_{A_1\times A_2}=\1_{A_1}\cdot K(\om_1,A_2)$, which is measurable.
+With $\D\defeq\{A\in\A_1\otimes\A_2:\varphi_{\1_A}\text{measurable}\}$, this yields $\A_1\times\A_2\subset\D$.
+Now, we show that $\D$ is a dynkin system:
+
+$\Om_1\times\Om_2\in\D$ follows directly from $\Om_1\times\Om_2\in\A_1\times\A_2$.
+Let $A\in\D$. We have
+\begin{align*}
+\varphi_{A\compl}(\om_1)
+&= \int_{\Om_2}\1_{A\compl}(\om_1,\om_2)K(\om_1,\diff\om_2) \\
+&= \int_{\Om_2}(1-\1_A(\om_1,\om_2))K(\om_1,\diff\om_2) \\
+&= \int_{\Om_2}1\diff K(\om_1,\cdot) - \varphi_{A}(\om_1) \\
+&= K(\om_1,\Om_2) - \varphi_A(\om_1),
+\end{align*}
+and therefore $\varphi_{A\compl}=K(\cdot,\Om_2)-\varphi_{A}$, which is measurable because $K$ is a stochastic kernel and $A\in\D$.
+Let $(A_n)\in\D^{\N}$ with $A_n$ pairwise disjoint sets.
+For $A\defeq\bigcup_{n\in\N}A_n$, we get
+\begin{align*}
+\varphi_A(\om_1)
+&= \int_{\Om_2}\1_A(\om_1,\om_2)K(\om_1,\diff\om_2) \\
+&= \int_{\Om_2}\sum_{n=1}^\infty\1_{A_n}(\om_1,\om_2)K(\om_1,\diff\om_2) \\
+&= \sum_{n=1}^\infty\int_{\Om_2}\1_{A_n}(\om_1,\om_2)K(\om_1,\diff\om_2) \tag{$\ast$}\\
+&=\sum_{n=1}^\infty\varphi_{A_n}(\om_1) 
+\end{align*}
+with $(\ast)$ using $\1_{A_n}\ge 0$. Therefore, $\varphi_A=\sum_{n=1}^\infty\varphi_{A_n}$, which is again measurable, because $A_n\in\D$ and $\varphi_{A_n}\ge 0$ for all $n\in\N$.
+Hence, $\D$ is a dynkin system.
+Together with $\A_1\times\A_2\subset\D\subset\A_1\otimes\A_2$, $\sigma(\A_1\times\A_2)=\A_1\otimes\A_2$ and $\A_1\times\A_2$ being closed under finite intersections, dynkin's theorem yields $\D=\A_1\otimes\A_2$.
+This means, $\varphi_{\1_A}$ is measurable for all $A\in\A_1\otimes\A_2$.
+
+Now, let $f=\sum_{k=1}^n \1_{A_k}$ with $A_k\in\A_1\otimes\A_2$.
+For $\om_1\in\Om_1$, we get
+\begin{align*}
+\varphi_f(\om_1)
+&= \int_{\Om_2}(\sum_{k=1}^n c_k\1_{A_k})(\om_1,\om_2)K(\om_1,\diff \om_2) \\
+&= \sum_{k=1}^n c_k\int_{\Om_2}\1_{A_k}K(\om_1,\diff \om_2) \\
+&= \sum_{k=1}^n c_k\varphi_{\1_{A_k}}(\om_1),
+\end{align*}
+so $\varphi_f=\sum_{k=1}^n c_k\varphi_{\1_{A_k}}$, which is measurable, since the $\varphi_{\1_{A_k}}$ are measurable.
+
+Finally, let $f:\Om_1\times\Om_2\to[0,\infty]$ be a measurable function.
+By \textit{MWT} lecture, there exist step functions $f_n$ with $f_n\nearrow f$.
+For $\om_1\in\Om_1$, monotone convergence yields 
+\begin{align*}
+\varphi_{f_n}(\om_1)
+&= \int_{\Om_2}f_n(\om_1,\om_2)K(\om_1,\diff \om_2) \\
+&\nearrow \int_{\Om_2}f(\om_1,\om_2)K(\om_1,\diff \om_2) \\
+&= \varphi_f(\om_1).
+\end{align*}
+Therefore, $\varphi_{f_n}\nearrow\varphi_f$, which proves, that $\varphi_f$ is measurable.
 
 \ausruecken
 
