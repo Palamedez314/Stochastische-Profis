@@ -148,8 +148,49 @@ Let $\Om_1$ and $\Om_2$ be finite sets, $\A_i\defeq\scriptP(\Om_i)$ and $K:\Om_1
 \subsubsection*{Proof}
 \einruecken
 
-trivial
+\begin{enumerate}[$i)$]
+\item Because $\Om_1 = \Om_2$ we will refere to this finite set as $\Om$. Let us find a matrix to represent the kernel $K$. Since $\Om$ is finite and we already 
+know that to understand $K$ it is enough to understand it on and cut-set stable generator let us consider $\{x_i\} \; 1 \leq i \leq |\Om| = n$. 
+Naturally we will define our Matrix now as 
 
+$$ M = (K(x_j, \{ x_i\}))_{ij} $$
+
+over our cut-set stable generator. \\
+Now we need to look at our given mesure $\mu$ as a kind of a Vektor so our Matrix isn't lonly. For that we again will abuse that $\Om$ is finite.
+For that we gonna define $$\tilde{\mu} := \sum_{i=1}^{n}\mu(\{x_i\})e_i $$ with $e_i$ being standard basis vektors. With $1_A := (1_A(x_1),...,1_A(x_n))$
+we get that $$ \mu(A) = \1_A \times \tilde{\mu}$$ so $\tilde{\mu}$ really incoperates all the information of $\mu$. \\
+Now in the same way we wanna take a look at the mesure given us by $\mu \otimes K$. We will take a look again at what happens to out generator first and 
+see that this is already enough. For that let the j-th entry be given by 
+
+$$ (\mu \otimes K)_j = ((\mu \otimes K)(\{x_j\}))_j = (\sum_{i=1}^{n}K(x_i,(\{x_j\}))\mu(\{x_i\}))_j = (M \tilde{\mu})_j. $$
+
+As we can do this for all entrys it is clear that we so get an understanding of $\mu \otimes K$ as a vektor which we will denote as $\tilde{\mu} \otimes K$. If now $\mu$ is a stationary mesure on $K$ we get that
+
+$$ \tilde{\mu} \otimes K = 1 \cdot \tilde{\mu} = M \cdot \tilde{\mu}$$ 
+
+is indeed an eigenvector.
+
+\item Now $\Om_1$ and $\Om_2$ are still finite but not necessarily equal. Let $\Omega_1 = \{x_1,\ldots,x_n\}$ and $\Omega_2 = \{y_1,\ldots,y_m\}$ .
+We now again define the matrix similar to the one in $i)$ but ofcourse it won't be quadratic.
+
+$$  M := \bigl(K(x_j,\{y_i\})\bigr)_{ij}\in \mathbb{R}^{m\times n}. $$
+
+We again take the same notation to represent the mesure $\mu_1$ on, you guesst it, $\Om_1$ with $\tilde{\mu}$ as a vektor. \\
+Now it is time to have a look at $\mu_1 \otimes K$ which is a mesure on $\Om_2$ for which we again wanna find a similar vektor notation as in $i)$
+For that we gonna do the same things as before and take a look at what happens to a $\{y_i\}$. We get
+
+$$\begin{aligned}
+(\mu\otimes K)(\{y_i\})
+&= \int_{\Omega_1}K(\omega_1,\{y_i\})\,d\mu(\omega_1)\\
+&= \sum_{j=1}^{n}K(x_j,\{y_i\})\mu(\{x_j\})\\
+&= \sum_{j=1}^{n}M_{ij}\mu(\{x_j\})\\
+&= (M\widetilde{\mu})_i.
+\end{aligned}
+$$
+So we again can look at $\mu\otimes K = M \cdot \tilde{\mu}$ as sort of a vektor with no Problem. And through M we get a sort of mapping of mesures to mesures. This time speaking of eigenvectors does't make much sense since M is not quadratic.
+
+\item 
+\end{enumerate}
 \ausruecken
 	
 \end{document}
